@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftlight Survey — chart unknown worlds on a dwindling tank</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="map" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div class="brand">DRIFTLIGHT SURVEY</div>
+    <div class="meter"><span>FUEL</span><div class="bar"><i id="fuelBar"></i></div><b id="fuelNum">100</b></div>
+    <div class="meter"><span>HULL</span><div class="bar hull"><i id="hullBar"></i></div><b id="hullNum">100</b></div>
+    <div class="stat"><span>DATA</span><b id="dataNum">0</b></div>
+    <div class="stat"><span>WORLDS</span><b id="worldNum">0 / 12</b></div>
+    <div class="stat goal" id="goalText">Chart 12 worlds, then return to the Beacon</div>
+  </div>
+  <div id="panel">
+    <div id="sysCard">
+      <h2 id="sysName">Beacon Anchorage</h2>
+      <p id="sysInfo">Your home port. The survey begins here.</p>
+      <div id="planetList"></div>
+    </div>
+    <div id="actions">
+      <button id="scanBtn">SCAN SYSTEM <kbd>S</kbd></button>
+      <button id="jumpBtn">JUMP <kbd>Enter</kbd></button>
+      <button id="newBtn">NEW SURVEY <kbd>R</kbd></button>
+    </div>
+    <h3>SURVEY LOG</h3>
+    <div id="log"></div>
+  </div>
+  <div id="toast"></div>
+  <div id="overlay">
+    <div class="card">
+      <h1>DRIFTLIGHT SURVEY</h1>
+      <p class="tag">Chart unknown worlds on a dwindling tank of fuel.</p>
+      <ul>
+        <li><b>Click a star</b> to plot a jump. The dashed line shows the route and its fuel cost.</li>
+        <li><b>JUMP</b> (Enter) burns fuel. Longer jumps cost more — plan your way home.</li>
+        <li><b>SCAN</b> (S) a system to chart its planets. Discoveries earn Data; some hide fuel caches, repairs, or artifacts.</li>
+        <li><b>Depots</b> trade Data for fuel and hull repairs. <b>Ion storms</b> tear your hull on arrival.</li>
+        <li>Chart <b>12 worlds</b>, then return to the <b>Beacon</b>. Run dry out there, and the survey ends in the dark.</li>
+      </ul>
+      <button id="startBtn">BEGIN THE SURVEY</button>
+      <p class="keys">Mouse + Enter / S / R &nbsp;·&nbsp; Arrow keys cycle targets</p>
+    </div>
+  </div>
+</div>
+<script src="src/galaxy.js"></script>
+<script src="src/state.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
